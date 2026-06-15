@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>PIXELCAT Menú Pupusería</title>
+
+<style>
+body { font-family: Arial; background:#fff8e7; text-align:center; }
+h2 { margin-top:20px; }
+.item {
+  border:1px solid #ddd;
+  margin:10px;
+  padding:10px;
+  border-radius:10px;
+  background:white;
+}
+button { padding:6px 10px; margin:5px; cursor:pointer; }
+.qty { font-size:18px; margin:0 10px; font-weight:bold; }
+section { margin-bottom:30px; }
+#cart {
+  background:#fff;
+  padding:10px;
+  margin-top:20px;
+  border-radius:10px;
+  white-space:pre-line;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>🌮 Menú Pupusería PIXELCAT</h1>
+
+<!-- TRADICIONALES -->
+<section>
+<h2>🟢 Tradicionales ($0.50)</h2>
+
+<div class="item">
+Frijol con queso<br>
+<button onclick="changeQty('frijolQ', -1)">➖</button>
+<span class="qty" id="frijolQ">0</span>
+<button onclick="changeQty('frijolQ', 1)">➕</button>
+</div>
+
+<div class="item">
+Revueltas<br>
+<button onclick="changeQty('revuelta', -1)">➖</button>
+<span class="qty" id="revuelta">0</span>
+<button onclick="changeQty('revuelta', 1)">➕</button>
+</div>
+
+<div class="item">
+Frijol<br>
+<button onclick="changeQty('frijol', -1)">➖</button>
+<span class="qty" id="frijol">0</span>
+<button onclick="changeQty('frijol', 1)">➕</button>
+</div>
+</section>
+
+<!-- ESPECIALES -->
+<section>
+<h2>🟡 Especiales ($0.80)</h2>
+
+<div class="item">Queso con loroco<br>
+<button onclick="changeQty('loroco', -1)">➖</button>
+<span class="qty" id="loroco">0</span>
+<button onclick="changeQty('loroco', 1)">➕</button>
+</div>
+
+<div class="item">Ajo<br>
+<button onclick="changeQty('ajo', -1)">➖</button>
+<span class="qty" id="ajo">0</span>
+<button onclick="changeQty('ajo', 1)">➕</button>
+</div>
+
+<div class="item">Mora<br>
+<button onclick="changeQty('mora', -1)">➖</button>
+<span class="qty" id="mora">0</span>
+<button onclick="changeQty('mora', 1)">➕</button>
+</div>
+
+<div class="item">Ayote<br>
+<button onclick="changeQty('ayote', -1)">➖</button>
+<span class="qty" id="ayote">0</span>
+<button onclick="changeQty('ayote', 1)">➕</button>
+</div>
+
+<div class="item">Jalapeño<br>
+<button onclick="changeQty('jalapeno', -1)">➖</button>
+<span class="qty" id="jalapeno">0</span>
+<button onclick="changeQty('jalapeno', 1)">➕</button>
+</div>
+
+<div class="item">Chicharrón con queso<br>
+<button onclick="changeQty('chicharron', -1)">➖</button>
+<span class="qty" id="chicharron">0</span>
+<button onclick="changeQty('chicharron', 1)">➕</button>
+</div>
+
+<div class="item">Zanahoria<br>
+<button onclick="changeQty('zanahoria', -1)">➖</button>
+<span class="qty" id="zanahoria">0</span>
+<button onclick="changeQty('zanahoria', 1)">➕</button>
+</div>
+</section>
+
+<!-- SUPER ESPECIALES -->
+<section>
+<h2>🔵 Super Especiales ($1.00)</h2>
+
+<div class="item">Camarón<br>
+<button onclick="changeQty('camaron', -1)">➖</button>
+<span class="qty" id="camaron">0</span>
+<button onclick="changeQty('camaron', 1)">➕</button>
+</div>
+
+<div class="item">Hongos<br>
+<button onclick="changeQty('hongos', -1)">➖</button>
+<span class="qty" id="hongos">0</span>
+<button onclick="changeQty('hongos', 1)">➕</button>
+</div>
+
+<div class="item">Carne<br>
+<button onclick="changeQty('carne', -1)">➖</button>
+<span class="qty" id="carne">0</span>
+<button onclick="changeQty('carne', 1)">➕</button>
+</div>
+
+<div class="item">Pollo<br>
+<button onclick="changeQty('pollo', -1)">➖</button>
+<span class="qty" id="pollo">0</span>
+<button onclick="changeQty('pollo', 1)">➕</button>
+</div>
+</section>
+
+<!-- PREMIUM -->
+<section>
+<h2>🟣 Premium ($1.50)</h2>
+
+<div class="item">Pupusa loca<br>
+<button onclick="changeQty('loca', -1)">➖</button>
+<span class="qty" id="loca">0</span>
+<button onclick="changeQty('loca', 1)">➕</button>
+</div>
+
+<div class="item">Vegetariana<br>
+<button onclick="changeQty('vegetariana', -1)">➖</button>
+<span class="qty" id="vegetariana">0</span>
+<button onclick="changeQty('vegetariana', 1)">➕</button>
+</div>
+</section>
+
+<!-- CARRITO -->
+<div id="cart">
+<h3>🛒 Tu pedido</h3>
+<p id="preview">Aún no has agregado nada</p>
+</div>
+
+<button onclick="sendWhatsApp()" style="background:green;color:white;padding:12px 18px;">
+📲 Hacer pedido por WhatsApp
+</button>
+
+<script>
+
+let cart = {
+frijolQ:0, revuelta:0, frijol:0,
+loroco:0, ajo:0, mora:0, ayote:0, jalapeno:0, chicharron:0, zanahoria:0,
+camaron:0, hongos:0, carne:0, pollo:0,
+loca:0, vegetariana:0
+};
+
+function changeQty(item, value){
+cart[item] += value;
+
+if(cart[item] < 0) cart[item] = 0;
+if(cart[item] > 10) cart[item] = 10;
+
+document.getElementById(item).innerText = cart[item];
+updatePreview();
+}
+
+function updatePreview(){
+let text = "";
+
+if(cart.frijolQ>0) text += cart.frijolQ+" frijol con queso\n";
+if(cart.revuelta>0) text += cart.revuelta+" revueltas\n";
+if(cart.frijol>0) text += cart.frijol+" frijol\n";
+
+if(cart.loroco>0) text += cart.loroco+" queso con loroco\n";
+if(cart.ajo>0) text += cart.ajo+" de ajo\n";
+if(cart.mora>0) text += cart.mora+" de mora\n";
+if(cart.ayote>0) text += cart.ayote+" de ayote\n";
+if(cart.jalapeno>0) text += cart.jalapeno+" de jalapeño\n";
+if(cart.chicharron>0) text += cart.chicharron+" chicharrón con queso\n";
+if(cart.zanahoria>0) text += cart.zanahoria+" de zanahoria\n";
+
+if(cart.camaron>0) text += cart.camaron+" de camarón\n";
+if(cart.hongos>0) text += cart.hongos+" de hongos\n";
+if(cart.carne>0) text += cart.carne+" de carne\n";
+if(cart.pollo>0) text += cart.pollo+" de pollo\n";
+
+if(cart.loca>0) text += cart.loca+" pupusa loca\n";
+if(cart.vegetariana>0) text += cart.vegetariana+" vegetariana\n";
+
+document.getElementById("preview").innerText = text || "Aún no has agregado nada";
+}
+
+function sendWhatsApp(){
+let number = "50364310597";
+let message = "Hola quiero hacer un pedido:%0A";
+
+for(let item in cart){
+if(cart[item] > 0){
+message += "- " + cart[item] + " " + item + "%0A";
+}
+}
+
+let url = "https://wa.me/" + number + "?text=" + message;
+window.open(url, "_blank");
+}
+
+</script>
+
+</body>
+</html>
